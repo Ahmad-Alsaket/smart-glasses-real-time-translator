@@ -1,0 +1,10 @@
+.env
+translation_config.json
+*.log
+translations_*.txt
+export_*.txt
+session_*.txt
+models/
+vosk-models/
+__pycache__/
+*.pyc

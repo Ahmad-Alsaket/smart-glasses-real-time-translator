@@ -50,9 +50,9 @@ This project combines embedded systems, machine learning, natural language proce
 - Requests
 - Pillow
 - luma.oled
-- threading
-- queue
-- logging
+- webrtcvad
+- sounddevice
+- vosk
 
 ---
 
@@ -89,11 +89,9 @@ smart-glasses-real-time-translator/
 ├── translation_mode.py
 ├── caption_mode.py
 ├── vosk_mode.py
-├── config.py
-├── README.md
 ├── requirements.txt
-├── images/
-└── docs/
+├── .gitignore
+└── README.MD
 ```
 
 ---
@@ -106,6 +104,48 @@ smart-glasses-real-time-translator/
 4. The recognized text is translated using Google's Translation API.
 5. The translated sentence is displayed on the OLED screen.
 6. Translations are optionally saved for later review.
+
+---
+
+## Usage
+
+### Modes
+
+| Script | What it does |
+|---|---|
+| `translation_mode.py` | Recognizes English speech with Picovoice Leopard, translates it to Spanish with the Google Translate API, and shows the Spanish text on the OLED. |
+| `caption_mode.py` | Recognizes English speech with Picovoice Leopard and shows it as captions on the OLED (no translation). |
+| `vosk_mode.py` | Recognizes German speech offline with Vosk, then translates it to English with the Google Translate API (requires internet for the translation step). |
+
+All three modes expect an SH1106 OLED display connected over I2C.
+
+### Install
+
+```bash
+pip install -r requirements.txt
+```
+
+### API keys
+
+Replace the placeholders in the configuration section at the top of each script:
+
+- `translation_mode.py`: `YOUR_LEOPARD_ACCESS_KEY` and `YOUR_GOOGLE_API_KEY`
+- `caption_mode.py`: `YOUR_LEOPARD_ACCESS_KEY`
+- `vosk_mode.py`: `YOUR_GOOGLE_API_KEY`
+
+### Vosk German model (vosk_mode.py only)
+
+Download a German model from https://alphacephei.com/vosk/models, unzip it, and set `MODEL_PATH` in the `Config` class of `vosk_mode.py` to the model folder (it is set to `"path/to/vosk-model-de"` by default).
+
+### Run
+
+```bash
+python translation_mode.py   # English → Spanish
+python caption_mode.py       # English captions
+python vosk_mode.py          # German → English
+```
+
+Press `Ctrl+C` to stop. `translation_mode.py` and `caption_mode.py` export the session to a text file on exit.
 
 ---
 

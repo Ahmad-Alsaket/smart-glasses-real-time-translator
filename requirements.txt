@@ -1,0 +1,10 @@
+pvleopard
+pyaudio
+webrtcvad
+numpy
+requests
+Pillow
+luma.oled
+RPi.GPIO
+vosk
+sounddevice
